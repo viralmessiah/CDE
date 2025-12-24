@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memes</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <h1>Have fun with memes</h1>
+    <p>This is a meme generator</p>
+    <img id="meme-image" src="{{ meme_pic }}" alt="Meme Image" class="meme-image" />
+    <p id="meme-text" class="meme-text">Subreddit: {{ subreddit }}</p>
+    <button id="next-btn">Next meme</button>
+
+    <script>
+      const img = document.getElementById("meme-image");
+      const text = document.getElementById("meme-text");
+      const btn = document.getElementById("next-btn");
+
+      btn.addEventListener("click", async () => {
+        btn.disabled = true;
+        btn.textContent = "Loading...";
+        try {
+          const res = await fetch("{{ url_for('api_meme') }}");
+          if (!res.ok) throw new Error("Request failed");
+          const data = await res.json();
+          img.src = data.meme_pic;
+          text.textContent = "Subreddit: " + data.subreddit;
+        } catch (err) {
+          text.textContent = "Subreddit: error loading next meme";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Next meme";
+        }
+      });
+    </script>
+  </body>
+</html>

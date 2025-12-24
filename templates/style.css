@@ -1,0 +1,16 @@
+body {
+    background-color: #282c34;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+
+.meme-image {
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+.meme-text {
+    font-size: 20px;}
+h1{align-items: center;font-size: 40px;color: white;font-family: Arial, Helvetica, sans-serif;background-color: #282c34;}
+p{font-size: 20px;color: white;font-family: Arial, Helvetica, sans-serif;background-color: #282c34;}
